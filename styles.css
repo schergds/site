@@ -1,13 +1,49 @@
 :root {
   --bg: #f3efe7;
+  --bg-spot-1: #f9dabb;
+  --bg-spot-2: #bfdad4;
   --surface: rgba(255, 255, 255, 0.78);
+  --surface-border: rgba(255, 255, 255, 0.5);
   --text: #172126;
   --muted: #405260;
   --primary: #03624c;
   --primary-dark: #024638;
   --accent: #d44b2b;
   --line: #d9d3c9;
+  --card-bg: #fff;
+  --card-border: #ebe5dc;
+  --chip-bg: #fff;
+  --chip-border: #cde0d6;
+  --topbar-bg: rgba(243, 239, 231, 0.75);
+  --topbar-border: rgba(23, 33, 38, 0.08);
+  --footer-text: #596d77;
+  --shape-1: #d44b2b;
+  --shape-2: #0f7a60;
   --shadow: 0 20px 50px rgba(13, 25, 33, 0.12);
+}
+
+[data-theme="dark"] {
+  --bg: #0e171c;
+  --bg-spot-1: #5e2c1f;
+  --bg-spot-2: #0f4a3d;
+  --surface: rgba(17, 30, 37, 0.82);
+  --surface-border: rgba(137, 162, 172, 0.24);
+  --text: #e6eff2;
+  --muted: #a7bdc7;
+  --primary: #37c8a0;
+  --primary-dark: #7ae5c8;
+  --accent: #ffa382;
+  --line: #36505c;
+  --card-bg: #15242c;
+  --card-border: #2a3f4a;
+  --chip-bg: #1c2f38;
+  --chip-border: #355563;
+  --topbar-bg: rgba(14, 23, 28, 0.78);
+  --topbar-border: rgba(167, 189, 199, 0.2);
+  --footer-text: #97aeb8;
+  --shape-1: #9e4d35;
+  --shape-2: #1a7460;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
 }
 
 * {
@@ -23,12 +59,13 @@ body {
   font-family: "Manrope", sans-serif;
   color: var(--text);
   background:
-    radial-gradient(circle at 5% 15%, #f9dabb 0, transparent 24%),
-    radial-gradient(circle at 93% 20%, #bfdad4 0, transparent 29%),
+    radial-gradient(circle at 5% 15%, var(--bg-spot-1) 0, transparent 24%),
+    radial-gradient(circle at 93% 20%, var(--bg-spot-2) 0, transparent 29%),
     var(--bg);
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 .bg-shape {
@@ -42,7 +79,7 @@ body {
 .bg-shape-1 {
   width: 330px;
   height: 330px;
-  background: #d44b2b;
+  background: var(--shape-1);
   top: -80px;
   left: -80px;
 }
@@ -50,7 +87,7 @@ body {
 .bg-shape-2 {
   width: 440px;
   height: 440px;
-  background: #0f7a60;
+  background: var(--shape-2);
   bottom: -160px;
   right: -120px;
 }
@@ -61,10 +98,11 @@ body {
   display: flex;
   justify-content: flex-end;
   align-items: center;
+  gap: 0.9rem;
   padding: 1rem 8vw;
   backdrop-filter: blur(8px);
-  background: rgba(243, 239, 231, 0.75);
-  border-bottom: 1px solid rgba(23, 33, 38, 0.08);
+  background: var(--topbar-bg);
+  border-bottom: 1px solid var(--topbar-border);
   z-index: 10;
 }
 
@@ -93,6 +131,17 @@ nav a::after {
 
 nav a:hover::after {
   width: 100%;
+}
+
+.theme-toggle {
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.5rem 0.85rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 main {
@@ -125,16 +174,16 @@ main {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 2rem;
-  border: 6px solid rgba(255, 255, 255, 0.7);
+  border: 6px solid var(--surface-border);
   box-shadow: 0 24px 48px rgba(13, 25, 33, 0.18);
 }
 
 .chip {
   display: inline-block;
   margin-bottom: 1rem;
-  background: #fff;
+  background: var(--chip-bg);
   color: var(--primary-dark);
-  border: 1px solid #cde0d6;
+  border: 1px solid var(--chip-border);
   border-radius: 999px;
   padding: 0.45rem 0.95rem;
   font-size: 0.92rem;
@@ -186,7 +235,7 @@ h1 span {
 }
 
 .btn-secondary {
-  background: #fff;
+  background: var(--card-bg);
   color: var(--text);
   border-color: var(--line);
 }
@@ -196,7 +245,7 @@ h1 span {
   padding: 2rem;
   border-radius: 1.2rem;
   background: var(--surface);
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--surface-border);
   box-shadow: var(--shadow);
 }
 
@@ -215,7 +264,7 @@ h2 {
 
 .skills span {
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--card-bg);
   padding: 0.5rem 0.85rem;
   border-radius: 999px;
   font-weight: 700;
@@ -233,15 +282,15 @@ h2 {
   flex-direction: column;
   overflow: hidden;
   border-radius: 1rem;
-  background: #fff;
-  border: 1px solid #ebe5dc;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
 }
 
 .project-card img {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border-bottom: 1px solid #ebe5dc;
+  border-bottom: 1px solid var(--card-border);
 }
 
 .project-content {
@@ -276,7 +325,7 @@ h2 {
 
 footer {
   text-align: center;
-  color: #596d77;
+  color: var(--footer-text);
   padding: 1.4rem 1rem 2rem;
 }
 
@@ -309,6 +358,7 @@ footer {
   .topbar {
     padding: 0.85rem 1rem;
     justify-content: center;
+    flex-wrap: wrap;
   }
 
   nav {

@@ -8,6 +8,18 @@
       name="description"
       content="Landing page de Guilherme Scher, estudante de Ciência da Computação com foco em Java, Python, Spring e Django."
     />
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem("theme");
+          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = savedTheme || (prefersDark ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (error) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -26,6 +38,9 @@
         <a href="#projetos">Projetos</a>
         <a href="#contato">Contato</a>
       </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema">
+        Tema: Claro
+      </button>
     </header>
 
     <main>
